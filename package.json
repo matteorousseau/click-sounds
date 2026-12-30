@@ -12,7 +12,7 @@
     "react"
   ],
   "license": "MIT",
-  "author": "Nuage Design (https://nuage-design.com)",
+  "author": "Mattéo, Nuage Design (https://nuage-design.com)",
   "type": "module",
   "sideEffects": false,
   "exports": {

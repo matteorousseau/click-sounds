@@ -85,4 +85,4 @@ In the markup, `data-click-sounds="off"` silences an element and everything insi
 - Password, one-time code and card fields use one identical sound for every key. Nothing typed is stored or sent.
 - Shortcuts and repeated keys are silent.
 
-Made by [Nuage Design](https://nuage-design.com). MIT license.
+Made by Mattéo, [Nuage Design](https://nuage-design.com). MIT license.
