@@ -5,7 +5,7 @@ Small mechanical sounds for the buttons, the links and the typing of a web page.
 Also available as a [Framer component](https://www.framer.com/marketplace/components/click-sounds/). The `nuage` material and custom sounds are only in this version for now.
 
 ```sh
-npm install github:Onyriius/click-sounds
+npm install github:matteorousseau/click-sounds
 ```
 
 ```ts
@@ -26,7 +26,7 @@ That is the whole setup. Buttons, links, checkboxes, switches, menus, sliders an
 ## For coding agents
 
 ```sh
-npx skills add Onyriius/click-sounds --skill click-sounds
+npx skills add matteorousseau/click-sounds --skill click-sounds
 ```
 
 The skill explains which actions deserve a sound, which should stay silent, and the mistakes that show no error.

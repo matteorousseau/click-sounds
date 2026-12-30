@@ -16,7 +16,7 @@ Written for click-sounds 0.1. For names and types, trust the installed package: 
 
 ## Set up
 
-If the project does not have the package yet: `npm install github:Onyriius/click-sounds`. The name `click-sounds` alone may not be on npm yet, so do not install it from there without checking that it is this project.
+If the project does not have the package yet: `npm install github:matteorousseau/click-sounds`. The name `click-sounds` alone may not be on npm yet, so do not install it from there without checking that it is this project.
 
 Two things are needed: one `start()`, and a button that turns sounds on. Without the button nobody will ever hear anything, because sounds are off by default.
 
