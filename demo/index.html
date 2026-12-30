@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a print</title>
+<meta name="claude:search" content="A sample order page for a photographic print of an orange poppy, used to hear Click Sounds in place. The visitor turns sounds on, then picks a paper, a size, a frame and a number of copies. The print on the wall follows the choices. A panel changes the material, pitch, length, softness and body of the sounds. Cream form, blue-grey wall.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#FAEBD2;color:#111;font:16px/1.5 Inter,system-ui,sans-serif}
+.page{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh}
+.wall{background:#8DAFB4;display:grid;place-items:center;padding:48px;position:sticky;top:0;height:100vh}
+.print{width:var(--w,64%);max-width:560px;background:var(--paper,#FBF6EA);padding:7%;box-shadow:0 1px 2px rgba(17,17,17,.25),0 14px 28px -12px rgba(17,17,17,.4);transition:width 260ms cubic-bezier(.23,1,.32,1);outline:0 solid #3b2f25}
+.print.framed{outline-width:12px}
+.print img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:47% 50%}
+form,.top{width:100%;max-width:480px;margin:0 auto}
+main{padding:12px 32px 64px}
+.top{position:sticky;top:0;z-index:2;background:#FAEBD2;padding:12px 0;margin-bottom:28px}
+.bar{display:flex;justify-content:space-between;gap:8px}
+.bar button{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:none;border:1px solid rgba(17,17,17,.3)}
+#panel{border-bottom:1px solid rgba(17,17,17,.3);padding:16px 0}
+.mats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.mats label{border:1px solid rgba(17,17,17,.3);min-height:44px;display:grid;place-items:center;cursor:pointer;font-size:15px}
+.mats input{position:absolute;opacity:0}
+.mats label:has(:checked){background:#111;color:#FAEBD2;border-color:#111}
+.mats label:has(:focus-visible){outline:2px solid #123B2F}
+.dial{display:grid;grid-template-columns:76px minmax(0,1fr) 72px;gap:12px;align-items:center;min-height:44px;font-size:15px}
+.dial output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:#8B887C}
+input[type=range]::-moz-range-track{height:2px;background:#8B887C}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:#111;border:0}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#111;border:0}
+.code{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:8px}
+.code code{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.code .link{flex:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,select,input,textarea,summary{outline-offset:3px}
+:focus-visible{outline:2px solid #123B2F}
+#sounds[aria-pressed=true]{background:#111;color:#FAEBD2}
+#sounds path+path{display:none}#sounds[aria-pressed=true] .on{display:block}#sounds[aria-pressed=false] .off{display:block}
+h1{font:500 44px/1.05 Oswald,Impact,sans-serif;text-transform:uppercase;margin:0 0 8px;text-wrap:balance}
+p{margin:0}
+.row{border-top:1px solid rgba(17,17,17,.15);padding:20px 0}
+h1+p{margin-bottom:32px}
+fieldset{border:0;margin:0;padding:0}
+legend,.label{font-weight:600;padding:0;margin-bottom:10px;display:block}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sizes label{border:1px solid rgba(17,17,17,.3);min-height:52px;display:grid;place-items:center;cursor:pointer;font-variant-numeric:tabular-nums}
+.sizes input{position:absolute;opacity:0}
+.sizes label:has(:checked){background:#111;color:#FAEBD2;border-color:#111}
+.sizes label:has(:focus-visible){outline:2px solid #123B2F}
+.split{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.split .label{margin:0}
+select,input[type=text],textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid rgba(17,17,17,.3);border-radius:0;background:#FDF6E8}
+textarea{display:block;resize:vertical;min-height:84px}
+.link{background:none;border:0;padding:12px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+[role=switch]{width:52px;height:32px;border-radius:16px;border:0;background:#8B887C;padding:4px;position:relative;flex:none}
+[role=switch]::after{content:"";position:absolute;inset:-6px}
+[role=switch] i{display:block;width:24px;height:24px;border-radius:50%;background:#FDF6E8;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+[aria-checked=true]{background:#111}[aria-checked=true] i{transform:translateX(20px)}
+.step{display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.step button{width:44px;height:44px;background:none;border:1px solid rgba(17,17,17,.3);font-size:20px;line-height:1}
+.step output{width:48px;text-align:center}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:22px}
+[open]>summary::after{content:"\2212"}
+.row:has(>summary){padding:10px 0}
+.send{width:100%;min-height:52px;background:#111;color:#FAEBD2;border:0;font-weight:600;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-variant-numeric:tabular-nums}
+.send:active,.step button:active,#sounds:active{opacity:.85}
+.msg{min-height:48px;padding-top:12px}.msg.bad{color:#8a2b12;font-weight:500}
+[aria-invalid=true]{border-color:#8a2b12!important}
+dialog{border:0;padding:28px;max-width:400px;width:calc(100% - 32px);background:#FDF6E8;color:#111}
+dialog::backdrop{background:rgba(17,17,17,.45)}
+dialog h2{font:500 26px/1.1 Oswald,Impact,sans-serif;text-transform:uppercase;margin:0 0 12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0 0 16px}dt{font-weight:600}dd{margin:0}
+@media(max-width:820px){.page{grid-template-columns:minmax(0,1fr)}.wall{position:static;height:380px;padding:24px}.print{max-width:250px}main{padding:16px 16px 48px}.top{padding:8px 0;margin-bottom:16px}.wall{height:300px}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="wall"><div class="print framed" id="print"><img src="poppy.jpg" alt="Orange poppy growing between two paving stones"></div></div>
+  <main>
+    <div class="top"><div class="bar">
+      <button type="button" id="sounds"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h2.5L9 4v10L5.5 11H3z"/><path class="on" d="M11.5 6.5a3.5 3.5 0 0 1 0 5M13.5 4.5a6.4 6.4 0 0 1 0 9"/><path class="off" d="M12 7l4 4M16 7l-4 4"/></svg>Sounds</button>
+      <button type="button" id="adjust" aria-expanded="false" aria-controls="panel">Adjust the sounds</button></div>
+      <div id="panel" data-click-sounds="off" hidden></div>
+    </div>
+    <form id="order" novalidate>
+      <h1>Poppy, morning</h1>
+      <p>Sample order page. Turn sounds on, then use it. The sounds are those of nuage-design.com.</p>
+      <div class="row"><label class="label" for="paper">Paper</label>
+        <select id="paper"><option value="#FBF6EA">Cotton, matte</option><option value="#FFFFFF">Baryta, satin</option><option value="#EFE0C2">Washi, ivory</option></select></div>
+      <div class="row"><fieldset><legend>Size in cm</legend><div class="sizes">
+        <label><input type="radio" name="size" value="s">24 × 30</label><label><input type="radio" name="size" value="m" checked>40 × 50</label><label><input type="radio" name="size" value="l">60 × 75</label></div></fieldset>
+        <button type="button" class="link" id="guide-open">Compare the sizes</button></div>
+      <div class="row split"><span class="label" id="frame-l">Walnut frame</span><button type="button" role="switch" aria-checked="true" aria-labelledby="frame-l" id="frame"><i></i></button></div>
+      <div class="row split"><span class="label">Copies</span><div class="step" data-click-sounds="off"><button type="button" id="less" aria-label="One copy less">−</button><output id="n" aria-live="polite">1</output><button type="button" id="more" aria-label="One copy more">+</button></div></div>
+      <details class="row"><summary>Add a note for the framer</summary><textarea id="note" aria-label="Note for the framer"></textarea></details>
+      <div class="row"><label class="label" for="who">Name on the parcel</label><input type="text" id="who" autocomplete="name" aria-describedby="msg"></div>
+      <button class="send"><span>Order</span><span id="total">€240</span></button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </main>
+</div>
+<dialog id="guide" aria-labelledby="gt"><h2 id="gt">Three sizes</h2><dl><dt>24 × 30</dt><dd>A shelf, a desk, a narrow wall</dd><dt>40 × 50</dt><dd>Above a chair or a side table</dd><dt>60 × 75</dt><dd>Alone on a wall, seen from 2 m</dd></dl><button type="button" class="link" id="guide-close">Close</button></dialog>
+<script type="module">
+import { start, play, preview, bindToggle } from "./click-sounds.js"
+const $ = (id) => document.getElementById(id)
+// Typing stays off: a name and a note are not what the page is for.
+const usual = { pitch: 1, length: 1, softness: 0, body: 1 }
+const dials = { pitch: [0.5, 2], length: [0.5, 3], softness: [0, 1], body: [0, 3] }
+let from = "nuage", tuning = { ...usual }
+// Only what was changed goes into the options, so the code to copy stays short.
+const clicks = () => { const changed = Object.entries(tuning).filter(([k, v]) => v !== usual[k]); return changed.length ? { from, ...Object.fromEntries(changed) } : from }
+const code = () => "start({ clicks: " + JSON.stringify(clicks()).replace(/"(\w+)":/g, " $1: ").replace(/}$/, " }").replace(/: +/g, ": ") + " })"
+
+const name = (s) => s[0].toUpperCase() + s.slice(1)
+$("panel").innerHTML = `<div class="mats" role="radiogroup" aria-label="Material">${["nuage", "switch", "wood", "soft", "glass"].map((m) => `<label><input type="radio" name="mat" value="${m}" ${m === from ? "checked" : ""}>${name(m)}</label>`).join("")}</div>`
+  + Object.entries(dials).map(([k, [min, max]]) => `<label class="dial" for="d-${k}"><span>${name(k)}</span><input type="range" id="d-${k}" min="${min}" max="${max}" step="0.05" value="${usual[k]}"><output id="o-${k}"></output></label>`).join("")
+  + `<div class="code"><code id="code"></code><button type="button" class="link" id="copy">Copy</button></div><button type="button" class="link" id="reset">Reset</button>`
+function apply() {
+  start({ clicks: clicks() })
+  for (const k in tuning) { $("d-" + k).value = tuning[k]; $("o-" + k).textContent = k === "softness" ? Math.round(tuning[k] * 100) + " %" : "× " + tuning[k].toFixed(2) }
+  $("code").textContent = code(); $("copy").textContent = "Copy"
+}
+// The panel makes no click of its own: what is heard there is the sound being made.
+document.querySelectorAll("[name=mat]").forEach((e) => e.addEventListener("change", () => { from = e.value; apply(); preview(clicks()) }))
+for (const k in dials) { $("d-" + k).addEventListener("input", (e) => { tuning[k] = Number(e.target.value); apply() }); $("d-" + k).addEventListener("change", () => preview(clicks())) }
+$("reset").addEventListener("click", () => { tuning = { ...usual }; apply(); preview(clicks()) })
+$("copy").addEventListener("click", () => navigator.clipboard.writeText(code()).then(() => { $("copy").textContent = "Copied" }, () => { getSelection().selectAllChildren($("code")); $("copy").textContent = "Selected" }))
+$("adjust").addEventListener("click", () => { const open = $("panel").hidden; $("panel").hidden = !open; $("adjust").setAttribute("aria-expanded", String(open)) })
+apply()
+bindToggle($("sounds"))
+
+const price = { s: 120, m: 180, l: 290 }, width = { s: "44%", m: "64%", l: "88%" }
+let copies = 1
+function show() {
+  const size = document.querySelector("[name=size]:checked").value, framed = $("frame").getAttribute("aria-checked") === "true"
+  $("print").style.setProperty("--w", width[size]); $("print").style.setProperty("--paper", $("paper").value); $("print").classList.toggle("framed", framed)
+  $("n").textContent = copies; $("total").textContent = "€" + ((price[size] + (framed ? 60 : 0)) * copies).toLocaleString("en")
+}
+document.querySelectorAll("[name=size], #paper").forEach((e) => e.addEventListener("change", show))
+$("frame").addEventListener("click", () => { $("frame").setAttribute("aria-checked", String($("frame").getAttribute("aria-checked") !== "true")); show() })
+// The stepper is pressed many times in a row: silenced in the markup.
+$("less").addEventListener("click", () => { copies = Math.max(1, copies - 1); show() })
+$("more").addEventListener("click", () => { copies = Math.min(20, copies + 1); show() })
+// The "close" event also covers Escape, which is not a click.
+$("guide-open").addEventListener("click", () => { play("open"); $("guide").showModal() })
+$("guide-close").addEventListener("click", () => $("guide").close())
+$("guide").addEventListener("close", () => play("close"))
+$("order").addEventListener("submit", (e) => {
+  e.preventDefault()
+  const bad = !$("who").value.trim()
+  $("who").setAttribute("aria-invalid", String(bad)); $("msg").classList.toggle("bad", bad)
+  if (bad) play("error") // a success stays silent: the message says it
+  $("msg").textContent = bad ? "Write a name so the parcel can be delivered." : "Order received. This is a sample page, so nothing was sent."
+  if (bad) $("who").focus()
+})
+show()
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.id)was[e.id]=v(e)}));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a&&v(e)!==b){e.value=b;for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))}})})</script>
+</body>
+</html>

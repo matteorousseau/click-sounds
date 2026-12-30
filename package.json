@@ -1,0 +1,59 @@
+{
+  "name": "click-sounds",
+  "version": "0.1.0",
+  "description": "Small mechanical sounds for the buttons, the links and the typing of a web page. Made in the browser, no audio file, off until the visitor turns them on.",
+  "keywords": [
+    "sound",
+    "ui-sounds",
+    "click",
+    "keyboard",
+    "typing",
+    "web-audio",
+    "react"
+  ],
+  "license": "MIT",
+  "author": "Nuage Design (https://nuage-design.com)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p . && esbuild src/index.ts --bundle --format=esm --outfile=demo/click-sounds.js --log-level=warning",
+    "test": "npm run build && node test/sounds.mjs && node test/page.mjs && node test/demo.mjs",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Onyriius/click-sounds.git"
+  },
+  "homepage": "https://github.com/Onyriius/click-sounds#readme"
+}
