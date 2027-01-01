@@ -5,7 +5,7 @@ Small mechanical sounds for the buttons, the links and the typing of a web page.
 Also available as a [Framer component](https://www.framer.com/marketplace/components/click-sounds/). The `nuage` material and custom sounds are only in this version for now.
 
 ```sh
-npm install github:matteorousseau/click-sounds
+npm install click-sounds
 ```
 
 ```ts
